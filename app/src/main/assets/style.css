@@ -1,0 +1,323 @@
+:root {
+  --bg-black: #000000;
+  --bg-panel: #050a14;
+  --border-blue: #0e2a47;
+  --cyan: #00e5ff;
+  --blue: #2979ff;
+  --text-main: #e6f7ff;
+  --text-dim: #6488a6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-black);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* --- Boot Screen --- */
+#boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--bg-black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+#boot-screen.hidden {
+  display: flex !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.boot-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: var(--cyan);
+}
+
+.boot-sub {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+}
+
+/* --- Futuristic Arc Reactor Rings --- */
+.arc-reactor {
+  position: relative;
+  width: 156px;
+  height: 156px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: var(--cyan);
+  border-bottom-color: var(--blue);
+  animation: spinCW 3.5s linear infinite;
+}
+
+.ring-dashed {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  border: 2px dashed var(--blue);
+  animation: spinCCW 6s linear infinite;
+}
+
+.ring-inner {
+  position: absolute;
+  inset: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-left-color: var(--cyan);
+  border-right-color: var(--cyan);
+  animation: spinCW 2s linear infinite;
+}
+
+.arc-reactor.idle .ring-outer,
+.arc-reactor.idle .ring-dashed,
+.arc-reactor.idle .ring-inner {
+  animation-duration: 12s;
+  opacity: 0.45;
+}
+
+.core-logo {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--cyan);
+  z-index: 2;
+}
+
+@keyframes spinCW { 100% { transform: rotate(360deg); } }
+@keyframes spinCCW { 100% { transform: rotate(-360deg); } }
+
+/* --- Main HUD Shell --- */
+.hud-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+  gap: 12px;
+  background-color: var(--bg-black);
+}
+
+.hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-blue);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+
+.mini-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--cyan);
+}
+
+.hud-name { font-size: 17px; font-weight: 800; letter-spacing: 3px; color: var(--cyan); }
+.hud-tag { font-size: 9px; letter-spacing: 2px; color: var(--text-dim); }
+
+.status-chip {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-blue);
+  color: var(--text-dim);
+  background-color: var(--bg-panel);
+}
+
+.status-chip.online {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+/* --- Tabs --- */
+.hud-tabs {
+  display: flex;
+  gap: 6px;
+  background-color: var(--bg-panel);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border-blue);
+}
+
+.hud-tab {
+  flex: 1;
+  padding: 9px 6px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.hud-tab.active {
+  background-color: #092442;
+  color: var(--cyan);
+  border: 1px solid var(--blue);
+}
+
+.hud-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+/* --- Reactor Stage --- */
+.reactor-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 16px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-blue);
+  border-radius: 20px;
+}
+
+.equalizer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+}
+
+.equalizer span {
+  width: 5px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--cyan);
+  animation: eqPulse 0.8s ease-in-out infinite;
+}
+
+.equalizer span:nth-child(1) { animation-delay: 0.0s; background-color: var(--blue); }
+.equalizer span:nth-child(2) { animation-delay: 0.1s; }
+.equalizer span:nth-child(3) { animation-delay: 0.2s; background-color: #ffffff; }
+.equalizer span:nth-child(4) { animation-delay: 0.3s; }
+.equalizer span:nth-child(5) { animation-delay: 0.4s; background-color: #ffffff; }
+.equalizer span:nth-child(6) { animation-delay: 0.5s; }
+.equalizer span:nth-child(7) { animation-delay: 0.6s; background-color: var(--blue); }
+
+@keyframes eqPulse {
+  0%, 100% { height: 8px; }
+  50% { height: 30px; }
+}
+
+.equalizer.paused span {
+  animation-play-state: paused;
+  height: 6px;
+  opacity: 0.3;
+}
+
+.btn-row { display: flex; gap: 10px; width: 100%; }
+
+.cyber-btn {
+  flex: 1;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.cyber-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.cyber-btn.primary { background-color: var(--blue); color: #ffffff; border-color: var(--cyan); }
+.cyber-btn.danger { background-color: #14070c; border-color: #ef4444; color: #f87171; }
+
+/* --- Terminal Card --- */
+.terminal-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-blue);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.term-row { display: flex; flex-direction: column; gap: 4px; }
+.term-label { font-size: 10px; font-weight: 800; letter-spacing: 2px; color: var(--text-dim); }
+.term-val { font-size: 14px; color: #ffffff; min-height: 18px; }
+.term-reply { font-size: 14px; font-weight: 600; color: var(--cyan); line-height: 1.4; }
+.term-divider { height: 1px; background-color: var(--border-blue); }
+
+/* --- Setup & Vault --- */
+.setup-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-blue);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.setup-title { font-size: 14px; font-weight: 700; color: var(--text-main); }
+.setup-sub { font-size: 12px; color: var(--text-dim); margin-top: 3px; }
+.setup-sub.done { color: var(--cyan); }
+
+.mini-btn {
+  background-color: #092442;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.vault-hint { font-size: 12px; color: var(--text-dim); line-height: 1.4; }
+
+.cyber-input {
+  background-color: #000000;
+  border: 1px solid var(--border-blue);
+  border-radius: 10px;
+  padding: 12px;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+}
+
+.cyber-input:focus { border-color: var(--cyan); }
