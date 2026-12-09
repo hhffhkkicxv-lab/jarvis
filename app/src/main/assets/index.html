@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>J.A.R.V.I.S.</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Pure Black & Cyan Boot Screen -->
+  <div id="boot-screen">
+    <div class="arc-reactor boot-ring">
+      <div class="ring-outer"></div>
+      <div class="ring-inner"></div>
+      <img src="logo.png" alt="Jarvis" class="core-logo" />
+    </div>
+    <div class="boot-title">J.A.R.V.I.S.</div>
+    <div class="boot-sub">INITIALIZING NEURAL CORE...</div>
+  </div>
+
+  <!-- Main HUD -->
+  <div class="hud-shell">
+    <header class="hud-header">
+      <div class="brand">
+        <img src="logo.png" alt="Jarvis" class="mini-logo" />
+        <div>
+          <div class="hud-name">J.A.R.V.I.S.</div>
+          <div class="hud-tag">OFFLINE NEURAL OS</div>
+        </div>
+      </div>
+      <div id="core-status" class="status-chip">OFFLINE</div>
+    </header>
+
+    <nav class="hud-tabs">
+      <button id="btn-tab-core" class="hud-tab active">CORE</button>
+      <button id="btn-tab-setup" class="hud-tab">1-TIME SETUP</button>
+      <button id="btn-tab-vault" class="hud-tab">VAULT</button>
+    </nav>
+
+    <!-- TAB 1: CORE HUD -->
+    <main id="view-core" class="hud-view">
+      <div class="reactor-stage">
+        <div id="reactor-core" class="arc-reactor idle">
+          <div class="ring-outer"></div>
+          <div class="ring-dashed"></div>
+          <div class="ring-inner"></div>
+          <img src="logo.png" alt="Jarvis" class="core-logo" />
+        </div>
+
+        <div id="hud-waves" class="equalizer paused">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-activate" class="cyber-btn primary">ACTIVATE</button>
+          <button id="btn-terminate" class="cyber-btn danger" disabled>STOP</button>
+        </div>
+      </div>
+
+      <div class="terminal-card">
+        <div class="term-row">
+          <span class="term-label">VOICE INPUT</span>
+          <span id="txt-heard" class="term-val">—</span>
+        </div>
+        <div class="term-divider"></div>
+        <div class="term-row">
+          <span class="term-label">JARVIS RESPONSE</span>
+          <span id="txt-reply" class="term-reply">Say "Jarvis" after activating...</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: ONE-TIME SETUP -->
+    <main id="view-setup" class="hud-view hidden">
+      <div class="setup-card">
+        <div class="setup-info">
+          <div class="setup-title">1. Microphone &amp; Background Core</div>
+          <div id="st-mic" class="setup-sub">Pending</div>
+        </div>
+        <button id="btn-fix-mic" class="mini-btn">Grant</button>
+      </div>
+
+      <div class="setup-card">
+        <div class="setup-info">
+          <div class="setup-title">2. Screen, Chat &amp; Settings Control</div>
+          <div id="st-acc" class="setup-sub">Enable Accessibility Service</div>
+        </div>
+        <button id="btn-fix-acc" class="mini-btn">Enable</button>
+      </div>
+
+      <div class="setup-card">
+        <div class="setup-info">
+          <div class="setup-title">3. Always-On Background Lock</div>
+          <div id="st-bat" class="setup-sub">Disable Battery Restriction</div>
+        </div>
+        <button id="btn-fix-bat" class="mini-btn">Allow</button>
+      </div>
+
+      <div class="setup-card">
+        <div class="setup-info">
+          <div class="setup-title">4. Offline AI Brain (530 MB)</div>
+          <div id="st-brain" class="setup-sub">Not downloaded yet</div>
+        </div>
+        <button id="btn-dl-brain" class="mini-btn">Download</button>
+      </div>
+    </main>
+
+    <!-- TAB 3: AUTO-LOGIN VAULT -->
+    <main id="view-vault" class="hud-view hidden">
+      <div class="terminal-card">
+        <div class="term-label">VOICE AUTO-LOGIN VAULT</div>
+        <p class="vault-hint">Save credentials once. Say <b>"Jarvis login karo"</b> on any login screen to auto-fill.</p>
+        <input id="inp-user" class="cyber-input" type="text" placeholder="Email or Username" />
+        <input id="inp-pass" class="cyber-input" type="password" placeholder="Password" />
+        <button id="btn-save-vault" class="cyber-btn primary">SAVE TO VAULT</button>
+        <div id="vault-msg" class="term-reply"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
